@@ -77,9 +77,11 @@ return {
       dap.listeners.before.event_exited.dapui = function()
         dapui.close()
       end
-      require("dap-python").setup(
-        vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
-      )
+      -- Mason puts debugpy's venv python under Scripts on Windows, bin elsewhere.
+      local debugpy_python = vim.fn.stdpath("data")
+        .. "/mason/packages/debugpy/venv/"
+        .. (vim.fn.has("win32") == 1 and "Scripts/python.exe" or "bin/python")
+      require("dap-python").setup(debugpy_python)
     end,
   },
 }

@@ -5,7 +5,7 @@ return {
     dependencies = { "nvim-mini/mini.icons" },
     opts = {
       options = {
-        theme = "auto",
+        theme = "auto", -- follow the active colorscheme so <leader>ut toggles the statusline too
         globalstatus = true,
         section_separators = "",
         component_separators = "|",
